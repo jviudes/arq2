@@ -72,7 +72,7 @@ def to_ms(td: 'SecondsTimedelta') -> int:
     pass
 
 
-def to_ms(td: Optional['SecondsTimedelta']) -> Optional[int]:
+def to_ms(td: Optional['SecondsTimedelta']) -> int | None:
     if td is None:
         return td
     elif isinstance(td, timedelta):
@@ -90,7 +90,7 @@ def to_seconds(td: 'SecondsTimedelta') -> float:
     pass
 
 
-def to_seconds(td: Optional['SecondsTimedelta']) -> Optional[float]:
+def to_seconds(td: Optional['SecondsTimedelta']) -> float | None:
     if td is None:
         return td
     elif isinstance(td, timedelta):

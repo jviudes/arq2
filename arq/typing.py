@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 from collections.abc import Sequence
 from datetime import timedelta
-from typing import TYPE_CHECKING, Any, Literal, Optional, Protocol, Union
+from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 __all__ = (
     'OptionType',
@@ -17,10 +19,10 @@ if TYPE_CHECKING:
     from .cron import CronJob
     from .worker import Function
 
-OptionType = Union[None, set[int], int]
+OptionType = None | set[int] | int
 WEEKDAYS = 'mon', 'tues', 'wed', 'thurs', 'fri', 'sat', 'sun'
-WeekdayOptionType = Union[OptionType, Literal['mon', 'tues', 'wed', 'thurs', 'fri', 'sat', 'sun']]
-SecondsTimedelta = Union[int, float, timedelta]
+WeekdayOptionType = OptionType | Literal['mon', 'tues', 'wed', 'thurs', 'fri', 'sat', 'sun']
+SecondsTimedelta = int | float | timedelta
 
 
 class WorkerCoroutine(Protocol):
@@ -38,11 +40,11 @@ class StartupShutdown(Protocol):
 
 
 class WorkerSettingsBase(Protocol):
-    functions: Sequence[Union[WorkerCoroutine, 'Function']]
-    cron_jobs: Optional[Sequence['CronJob']] = None
-    on_startup: Optional[StartupShutdown] = None
-    on_shutdown: Optional[StartupShutdown] = None
+    functions: Sequence[WorkerCoroutine | Function]
+    cron_jobs: Sequence[CronJob] | None = None
+    on_startup: StartupShutdown | None = None
+    on_shutdown: StartupShutdown | None = None
     # and many more...
 
 
-WorkerSettingsType = Union[dict[str, Any], type[WorkerSettingsBase]]
+WorkerSettingsType = dict[str, Any] | type[WorkerSettingsBase]
